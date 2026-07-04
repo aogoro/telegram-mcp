@@ -5,21 +5,21 @@
 class TelegramMcp < Formula
   desc "Telegram MCP server for AI assistants"
   homepage "https://github.com/aogoro/telegram-mcp"
-  version "0.4.0"
+  version "0.4.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.0/telegram-mcp_Darwin_x86_64.tar.gz"
-      sha256 "f69342a234679e9de5bab9e72e301528cb6ee591d2d99bab26256880dfe6abda"
+      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.1/telegram-mcp_Darwin_x86_64.tar.gz"
+      sha256 "fb4329442edd8bf318abc3e61c8df6742069d0e06b9b2cef80394fb41421fa61"
 
       define_method(:install) do
         bin.install "telegram-mcp"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.0/telegram-mcp_Darwin_arm64.tar.gz"
-      sha256 "09aa8bbfcaddb7dd685865e0c2b5beb9597eb507ab753b162669e608a325bab9"
+      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.1/telegram-mcp_Darwin_arm64.tar.gz"
+      sha256 "fbe158e47fe4bca0f7cfb5f9dfe81bf747dbaeb23af7675bd67cf63bf9ae71e9"
 
       define_method(:install) do
         bin.install "telegram-mcp"
@@ -29,15 +29,15 @@ class TelegramMcp < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.0/telegram-mcp_Linux_x86_64.tar.gz"
-      sha256 "c31e0da11626db5a7af8fb91a7cbc919a793fc25095485d27613e3c37fd270d2"
+      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.1/telegram-mcp_Linux_x86_64.tar.gz"
+      sha256 "7e263375eb3c86dab1e483507664050b7267c93aaa0059f2a4f7b35c47e1c4d7"
       define_method(:install) do
         bin.install "telegram-mcp"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.0/telegram-mcp_Linux_arm64.tar.gz"
-      sha256 "3a4b013759193b4c9da3a5749a831e9284ba49790c4c6b41fefe0d4f015f12e2"
+      url "https://github.com/aogoro/telegram-mcp/releases/download/v0.4.1/telegram-mcp_Linux_arm64.tar.gz"
+      sha256 "9657d3183f84946efc9bf8baa628fdc436a91bf2cd7fb7049936598404e7de7e"
       define_method(:install) do
         bin.install "telegram-mcp"
       end
