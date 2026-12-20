@@ -30,7 +30,9 @@ func serve(ctx context.Context, cmd *cli.Command) error {
 		return fmt.Errorf("session file not found(%s): %w", sessionPath, err)
 	}
 
-	server := mcp.NewServer(stdio.NewStdioServerTransport())
+	transport := stdio.NewStdioServerTransport()
+	defer transport.Close()
+	server := mcp.NewServer(transport)
 	client := tg.New(int(appID), appHash, sessionPath)
 
 	if dryRun {
@@ -141,7 +143,10 @@ func serve(ctx context.Context, cmd *cli.Command) error {
 		return fmt.Errorf("serve: %w", err)
 	}
 
-	<-ctx.Done()
+	select {
+	case <-ctx.Done():
+	case <-transport.Done():
+	}
 
 	return nil
 }

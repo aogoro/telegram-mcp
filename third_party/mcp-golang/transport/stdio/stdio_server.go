@@ -17,6 +17,8 @@ import (
 type StdioServerTransport struct {
 	mu        sync.Mutex
 	started   bool
+	closed    bool
+	done      chan struct{}
 	reader    *bufio.Reader
 	writer    io.Writer
 	readBuf   *stdio.ReadBuffer
@@ -34,6 +36,7 @@ func NewStdioServerTransport() *StdioServerTransport {
 func NewStdioServerTransportWithIO(in io.Reader, out io.Writer) *StdioServerTransport {
 	return &StdioServerTransport{
 		reader:  bufio.NewReader(in),
+		done:    make(chan struct{}),
 		writer:  out,
 		readBuf: stdio.NewReadBuffer(),
 	}
@@ -42,7 +45,7 @@ func NewStdioServerTransportWithIO(in io.Reader, out io.Writer) *StdioServerTran
 // Start begins listening for messages on stdin
 func (t *StdioServerTransport) Start(ctx context.Context) error {
 	t.mu.Lock()
-	if t.started {
+	if t.started || t.closed {
 		t.mu.Unlock()
 		return fmt.Errorf("StdioServerTransport already started")
 	}
@@ -56,14 +59,26 @@ func (t *StdioServerTransport) Start(ctx context.Context) error {
 // Close stops the transport and cleans up resources
 func (t *StdioServerTransport) Close() error {
 	t.mu.Lock()
-	defer t.mu.Unlock()
-
+	if t.closed {
+		t.mu.Unlock()
+		return nil
+	}
+	t.closed = true
 	t.started = false
-	t.readBuf.Clear()
-	if t.onClose != nil {
-		t.onClose()
+	handler := t.onClose
+	t.mu.Unlock()
+
+	// Call outside the mutex: protocol cleanup may call back into the transport.
+	defer close(t.done)
+	if handler != nil {
+		handler()
 	}
 	return nil
+}
+
+// Done is closed after the input ends or the transport is closed.
+func (t *StdioServerTransport) Done() <-chan struct{} {
+	return t.done
 }
 
 // Send sends a JSON-RPC message
@@ -105,6 +120,7 @@ func (t *StdioServerTransport) SetMessageHandler(handler func(ctx context.Contex
 }
 
 func (t *StdioServerTransport) readLoop(ctx context.Context) {
+	defer t.Close()
 	buffer := make([]byte, 4096)
 	for {
 		select {
@@ -120,6 +136,10 @@ func (t *StdioServerTransport) readLoop(ctx context.Context) {
 			t.mu.Unlock()
 
 			n, err := t.reader.Read(buffer)
+			if n > 0 {
+				t.readBuf.Append(buffer[:n])
+				t.processReadBuffer()
+			}
 			if err != nil {
 				if err != io.EOF {
 					t.handleError(fmt.Errorf("read error: %w", err))
@@ -127,8 +147,6 @@ func (t *StdioServerTransport) readLoop(ctx context.Context) {
 				return
 			}
 
-			t.readBuf.Append(buffer[:n])
-			t.processReadBuffer()
 		}
 	}
 }
