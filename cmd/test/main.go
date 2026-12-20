@@ -38,7 +38,10 @@ func main() {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()
 
-	client := tg.New(appID, apiHash, sessionPath).T()
+	client, err := tg.New(appID, apiHash, sessionPath).T()
+	if err != nil {
+		log.Fatal().Err(err).Msg("Invalid Telegram configuration")
+	}
 
 	if err := client.Run(ctx, func(ctx context.Context) error {
 		self, err := client.Self(ctx)
