@@ -72,6 +72,7 @@ func main() {
 			},
 		},
 		Commands: []*cli.Command{
+			{Name: "auth-interactive", Usage: "Безопасный интерактивный вход в Telegram", Action: authInteractiveCommand},
 			{
 				Name:  "auth",
 				Usage: "Authenticate with Telegram",

@@ -147,6 +147,7 @@ type baseCallToolRequestParams struct {
 
 // Definition for a tool the client can call.
 type ToolRetType struct {
+	Annotations *ToolAnnotations `json:"annotations,omitempty" yaml:"annotations,omitempty" mapstructure:"annotations,omitempty"`
 	// A human-readable description of the tool.
 	Description *string `json:"description,omitempty" yaml:"description,omitempty" mapstructure:"description,omitempty"`
 
@@ -155,9 +156,10 @@ type ToolRetType struct {
 
 	// The name of the tool.
 	Name string `json:"name" yaml:"name" mapstructure:"name"`
-
-	// Optional hints about tool behavior (MCP spec tool annotations).
-	Annotations *ToolAnnotations `json:"annotations,omitempty" yaml:"annotations,omitempty" mapstructure:"annotations,omitempty"`
+}
+type ToolsResponse struct {
+	Tools      []ToolRetType `json:"tools" yaml:"tools" mapstructure:"tools"`
+	NextCursor *string       `json:"nextCursor,omitempty" yaml:"nextCursor,omitempty" mapstructure:"nextCursor,omitempty"`
 }
 
 // ToolAnnotations are optional hints about tool behavior, per the MCP spec.
@@ -169,8 +171,4 @@ type ToolAnnotations struct {
 	DestructiveHint *bool   `json:"destructiveHint,omitempty" yaml:"destructiveHint,omitempty" mapstructure:"destructiveHint,omitempty"`
 	IdempotentHint  *bool   `json:"idempotentHint,omitempty" yaml:"idempotentHint,omitempty" mapstructure:"idempotentHint,omitempty"`
 	OpenWorldHint   *bool   `json:"openWorldHint,omitempty" yaml:"openWorldHint,omitempty" mapstructure:"openWorldHint,omitempty"`
-}
-type ToolsResponse struct {
-	Tools      []ToolRetType `json:"tools" yaml:"tools" mapstructure:"tools"`
-	NextCursor *string       `json:"nextCursor,omitempty" yaml:"nextCursor,omitempty" mapstructure:"nextCursor,omitempty"`
 }

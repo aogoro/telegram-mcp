@@ -25,7 +25,10 @@ type HistoryResponse struct {
 
 func (c *Client) GetHistory(args HistoryArguments) (*mcp.ToolResponse, error) {
 	var messagesClass tg.MessagesMessagesClass
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 	if err := client.Run(context.Background(), func(ctx context.Context) (err error) {
 		api := client.API()
 

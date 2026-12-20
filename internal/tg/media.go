@@ -41,7 +41,10 @@ func (c *Client) SendFile(args SendFileArguments) (*mcp.ToolResponse, error) {
 
 func (c *Client) sendMedia(name, path, caption string, replyTo int, asDocument bool) (*mcp.ToolResponse, error) {
 	var success bool
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 
 	if err := client.Run(context.Background(), func(ctx context.Context) (err error) {
 		api := client.API()

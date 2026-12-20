@@ -24,7 +24,11 @@ func Auth(phone string, appID int64, appHash string, sessionPath string, passwor
 			Path: sessionPath,
 		},
 	}
-	opts, _ = telegram.OptionsFromEnvironment(opts)
+	var err error
+	opts, err = telegram.OptionsFromEnvironment(opts)
+	if err != nil {
+		return fmt.Errorf("invalid Telegram environment configuration")
+	}
 	client := telegram.NewClient(int(appID), appHash, opts)
 
 	sessionDir := filepath.Dir(sessionPath)

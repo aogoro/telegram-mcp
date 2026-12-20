@@ -22,7 +22,10 @@ func (c *Client) ReadHistory(args ReadArguments) (*mcp.ToolResponse, error) {
 	ctx := context.Background()
 
 	var affectedMsgs *tg.MessagesAffectedMessages
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 	if err := client.Run(ctx, func(ctx context.Context) error {
 		api := client.API()
 

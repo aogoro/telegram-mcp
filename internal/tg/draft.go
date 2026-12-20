@@ -21,7 +21,10 @@ type DraftResponse struct {
 
 func (c *Client) SendDraft(args DraftArguments) (*mcp.ToolResponse, error) {
 	var ok bool
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 	if err := client.Run(context.Background(), func(ctx context.Context) (err error) {
 		api := client.API()
 

@@ -67,7 +67,10 @@ func (c *Client) GetDialogs(args DialogsArguments) (*mcp.ToolResponse, error) {
 	}
 
 	var dc tg.MessagesDialogsClass
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 	if err := client.Run(context.Background(), func(ctx context.Context) (err error) {
 		api := client.API()
 		dc, err = api.MessagesGetDialogs(ctx, &tg.MessagesGetDialogsRequest{

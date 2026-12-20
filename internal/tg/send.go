@@ -24,7 +24,10 @@ type SendResponse struct {
 
 func (c *Client) SendMessage(args SendArguments) (*mcp.ToolResponse, error) {
 	var success bool
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 
 	if err := client.Run(context.Background(), func(ctx context.Context) (err error) {
 		api := client.API()

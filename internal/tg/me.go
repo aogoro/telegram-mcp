@@ -20,7 +20,10 @@ type EmptyArguments struct{}
 func (c *Client) GetMe(_ EmptyArguments) (*mcp.ToolResponse, error) {
 	var toolResponse *mcp.ToolResponse
 
-	client := c.T()
+	client, err := c.T()
+	if err != nil {
+		return nil, err
+	}
 	if err := client.Run(context.Background(), func(ctx context.Context) error {
 		self, err := client.Self(ctx)
 		if err != nil {
