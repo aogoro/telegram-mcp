@@ -48,9 +48,8 @@ brews:
     license: "MIT"
     repository:
       owner: aogoro
-      name: homebrew-tap
+      name: telegram-mcp
     install: |
       bin.install "telegram-mcp"
     test: |
       system "#{bin}/telegram-mcp", "--version"
-    

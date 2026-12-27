@@ -33,6 +33,12 @@ The server is a bridge between the Telegram API and the AI assistants and is bas
 
 ### Homebrew
 
+Point Homebrew at this repository once. This step also switches existing installations from `aogoro/homebrew-tap`.
+
+```bash
+brew tap --custom-remote aogoro/tap https://github.com/aogoro/telegram-mcp.git
+```
+
 ```bash
 # Install
 brew install aogoro/tap/telegram-mcp
@@ -77,10 +83,12 @@ rm telegram-mcp.tar.gz
 
 ### From Source
 
-Requirements: Go 1.24 or later, GOBIN in PATH.
+Use Go 1.26 or later. Build from the repository so Go can use the bundled MCP library.
 
 ```bash
-go install github.com/aogoro/telegram-mcp@latest
+git clone https://github.com/aogoro/telegram-mcp.git
+cd telegram-mcp
+go install .
 ```
 
 ## Configuration
